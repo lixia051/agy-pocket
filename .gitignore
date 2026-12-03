@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.pass
+android/build/

@@ -1,0 +1,29 @@
+[Unit]
+Description=AGY Pocket
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=agy-pocket
+Group=agy-pocket
+WorkingDirectory=/var/lib/agy-pocket/workspace
+Environment=HOME=/var/lib/agy-pocket/profile
+Environment=XDG_CONFIG_HOME=/var/lib/agy-pocket/profile/.config
+Environment=AGY_POCKET_RUNTIME=/run/agy-pocket
+Environment=AGY_POCKET_DATA=/var/lib/agy-pocket/data
+Environment=AGY_POCKET_WORKSPACE=/var/lib/agy-pocket/workspace
+EnvironmentFile=/etc/agy-pocket/environment
+ExecStartPre=+/usr/bin/install -d -m 2750 -o agy-pocket -g www-data /run/agy-pocket
+ExecStart=/usr/bin/python3 /opt/agy-pocket/server/server.py
+ExecStopPost=+/usr/bin/rm -f /run/agy-pocket/http.sock
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/agy-pocket -/run/agy-pocket
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

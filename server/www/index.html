@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08131b">
+  <title>AGY Pocket</title>
+  <link rel="stylesheet" href="chat-v2.css?r=2">
+  <script src="chat-v2.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="rail" aria-label="会话记录">
+      <div class="rail-brand">
+        <span class="brand-icon"><i class="icon icon-terminal" aria-hidden="true"></i></span>
+        <span>AGY <strong>Pocket</strong></span>
+      </div>
+      <button id="railNew" class="rail-new" type="button">
+        <i class="icon icon-plus" aria-hidden="true"></i> 新会话
+      </button>
+      <div class="rail-caption">会话记录</div>
+      <div id="railList" class="history-list"></div>
+    </aside>
+
+    <section class="chat-pane" aria-label="聊天">
+      <header class="header">
+        <div class="topbar">
+          <button id="showHistory" class="glass-button mobile-control" type="button" aria-label="会话记录" title="会话记录">
+            <i class="icon icon-menu" aria-hidden="true"></i>
+          </button>
+          <div class="chat-heading">
+            <h1 id="chatTitle">新会话</h1>
+            <span class="backend" id="backend"><span class="signal"></span><span id="backendText">Antigravity ACP</span></span>
+          </div>
+          <button id="newChat" class="glass-button new-button mobile-control" type="button" aria-label="新会话" title="新会话">
+            <i class="icon icon-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="transcript" class="transcript" aria-label="对话">
+        <section id="empty" class="empty">
+          <div class="empty-art" aria-hidden="true">
+            <div class="art-halo"></div>
+            <img class="art-object" src="hero.webp" width="480" height="480" alt="" decoding="async">
+          </div>
+          <h2>今天想做什么？</h2>
+          <div class="starters" aria-label="快速起草">
+            <button type="button" data-starter="请帮我理解这段代码，说明它的工作原理和需要留意的地方。">
+              <i class="icon icon-terminal" aria-hidden="true"></i> 解释代码
+            </button>
+            <button type="button" data-starter="请帮我分析这个报错。先找出可能原因，再给出验证步骤。">
+              <i class="icon icon-dots" aria-hidden="true"></i> 排查报错
+            </button>
+          </div>
+        </section>
+        <div id="messages" class="messages" role="log" aria-live="off"></div>
+      </main>
+
+      <footer class="composer-area">
+        <button id="jumpLatest" class="jump-button" type="button" hidden>回到最新 <span aria-hidden="true">↓</span></button>
+        <div id="permission" class="permission" hidden>
+          <div>
+            <h2>需要你的确认</h2>
+            <p id="permissionTitle"></p>
+          </div>
+          <div id="permissionActions" class="permission-actions"></div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite" hidden>
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="statusMessage"></span>
+          <button id="restoreDraft" class="text-button" type="button" hidden>恢复草稿</button>
+        </div>
+        <form id="composer" class="composer">
+          <label class="sr-only" for="draft">消息</label>
+          <textarea id="draft" rows="2" maxlength="22000" placeholder="给 AGY 发消息…"></textarea>
+          <div class="composer-controls">
+            <label class="effort">
+              <i class="icon icon-dots" aria-hidden="true"></i>
+              <span>推理</span>
+              <select id="effort" name="effort">
+                <option value="low">低</option>
+                <option value="medium">中</option>
+                <option value="high" selected>高</option>
+                <option value="xhigh">最高</option>
+              </select>
+            </label>
+            <button id="stop" type="button" class="stop-button" hidden><i aria-hidden="true"></i> 停止</button>
+            <button id="send" class="send-button" type="submit" disabled>发送 <i class="icon icon-up" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </footer>
+    </section>
+  </div>
+
+  <dialog id="history" class="history" aria-labelledby="historyTitle">
+    <div class="history-header">
+      <h2 id="historyTitle">会话记录</h2>
+      <button id="closeHistory" class="glass-button" type="button" aria-label="关闭会话记录">
+        <i class="icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </dialog>
+</body>
+</html>
